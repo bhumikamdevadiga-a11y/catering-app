@@ -1,0 +1,120 @@
+{
+  "project_name": "CaterCrew",
+  "app_type": "hybrid_fullstack",
+  "theme": "Light",
+  "archetype": "Organic & Earthy (Warm/Energetic Twist for Indian Hospitality)",
+  "emotional_tone": "Trustworthy, energetic, authentic, warm, community-driven",
+  "typography": {
+    "font_family_headings": "Outfit",
+    "font_family_body": "Manrope",
+    "expo_fonts_package": "@expo-google-fonts/outfit, @expo-google-fonts/manrope",
+    "rules": {
+      "h1": "text-4xl font-bold tracking-tight text-stone-900",
+      "h2": "text-2xl font-bold tracking-tight text-stone-900",
+      "h3": "text-xl font-semibold text-stone-900",
+      "body": "text-base font-medium text-stone-700",
+      "caption": "text-sm font-medium text-stone-500 uppercase tracking-widest",
+      "numbers_prices": "font-bold text-orange-600"
+    }
+  },
+  "colors": {
+    "primary": "#F97316",
+    "primary_dark": "#C2410C",
+    "primary_light": "#FFEDD5",
+    "secondary": "#EAB308",
+    "background": "#FAFAF9",
+    "surface": "#FFFFFF",
+    "text_primary": "#1C1917",
+    "text_secondary": "#57534E",
+    "text_inverse": "#FFFFFF",
+    "border": "#E7E5E4",
+    "success": "#16A34A",
+    "error": "#DC2626"
+  },
+  "spacing_and_layout": {
+    "screen_padding": "px-6",
+    "section_gap": "gap-8",
+    "item_gap": "gap-4",
+    "card_padding": "p-5",
+    "tap_target_min_height": "h-14",
+    "border_radius": {
+      "buttons": "rounded-2xl",
+      "cards": "rounded-3xl",
+      "inputs": "rounded-2xl",
+      "tags": "rounded-full"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "h-14 bg-orange-500 rounded-2xl flex items-center justify-center w-full active:opacity-80 shadow-sm shadow-orange-500/20",
+      "primary_text": "text-white font-bold text-lg",
+      "secondary": "h-14 bg-stone-100 rounded-2xl flex items-center justify-center w-full active:bg-stone-200",
+      "secondary_text": "text-stone-900 font-bold text-lg",
+      "outline": "h-14 border-2 border-stone-200 rounded-2xl flex items-center justify-center w-full bg-transparent active:bg-stone-50",
+      "outline_text": "text-stone-900 font-bold text-lg"
+    },
+    "inputs": {
+      "container": "mb-4",
+      "label": "text-sm font-semibold text-stone-700 mb-2 ml-1",
+      "field": "h-14 px-5 bg-white border border-stone-200 rounded-2xl text-base font-medium text-stone-900 focus:border-orange-500 focus:bg-orange-50/30"
+    },
+    "cards": {
+      "job_card": "bg-white rounded-3xl p-5 border border-stone-100 mb-4 shadow-sm shadow-stone-200/50",
+      "header": "flex flex-row justify-between items-start mb-3",
+      "title": "text-xl font-bold text-stone-900 flex-1 pr-2",
+      "price_tag": "bg-orange-100 px-3 py-1.5 rounded-full text-orange-700 font-bold text-sm",
+      "meta_row": "flex flex-row items-center gap-2 mb-2",
+      "meta_text": "text-sm font-medium text-stone-500",
+      "footer": "border-t border-stone-100 mt-4 pt-4 flex flex-row items-center justify-between"
+    },
+    "bottom_tab_bar": {
+      "container": "bg-white border-t-0 shadow-lg shadow-stone-300/30 pt-2 pb-6 px-4",
+      "active_tint": "#F97316",
+      "inactive_tint": "#A8A29E"
+    },
+    "tags": {
+      "base": "px-3 py-1 rounded-full bg-stone-100",
+      "text": "text-xs font-bold text-stone-600 uppercase tracking-wider"
+    }
+  },
+  "media": {
+    "images": {
+      "onboarding_hero": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/5be37f28-2a58-4c89-a508-b9cb19fc848a/images/f52e27a55eb22037e7e8b232d9324c358fbf3a510462d658d3710052aadd5160.png",
+        "description": "Warm cinematic photograph of Indian catering staff setting up a vibrant food buffet. Use full screen on onboarding with a bottom gradient overlay (black/60 to transparent) so text is readable.",
+        "category": "hero"
+      },
+      "auth_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/5be37f28-2a58-4c89-a508-b9cb19fc848a/images/4a310fc0b9b2ba76c3ae9c3f1852b9cabf4cb6922905ad423954979c0b9a60bf.png",
+        "description": "Abstract warm textured background. Use behind login/signup forms with a slight opacity if needed.",
+        "category": "background"
+      },
+      "role_manager_img": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/5be37f28-2a58-4c89-a508-b9cb19fc848a/images/52ed3dc61312bb46884b462c814242af5b5123f2204cb8ccf96df36ae677cda5.png",
+        "description": "Manager checking clipboard. Use on the Role Selection screen for the 'I am a Manager' card.",
+        "category": "illustration"
+      },
+      "role_worker_img": {
+        "url": "https://images.pexels.com/photos/12020465/pexels-photo-12020465.jpeg",
+        "description": "Cheerful catering worker by chafing dishes. Use on the Role Selection screen for the 'I am a Worker' card.",
+        "category": "illustration"
+      },
+      "empty_state_jobs": {
+        "url": "https://images.unsplash.com/photo-1512061942530-e6a4e9a5cf27",
+        "description": "Catering table setup. Use as a subtle background or circular cropped image for 'No jobs found' empty states.",
+        "category": "empty_state"
+      }
+    },
+    "icons": {
+      "library": "lucide-react-native",
+      "instruction": "Use Lucide React Native for all icons (MapPin, Calendar, Users, Phone, IndianRupee). Stroke width 2.5 for better visibility."
+    }
+  },
+  "specific_design_instructions": {
+    "onboarding": "Hero image should cover the top 60% of the screen. The bottom 40% should be a white card with rounded-t-[40px] containing the app title, subtitle, and Get Started button.",
+    "role_selection": "Display two massive touchable cards (Manager vs Worker). Each card should have the relevant image (role_manager_img/role_worker_img) taking up the top half, with bold typography on the bottom half. Active state should add an orange border.",
+    "job_feed": "Use a staggered or list view of job cards. The background of the screen must be FAFAF9 (stone-50) so the white cards pop. Use a sticky header with a subtle blur (if possible in Expo) or solid white. DO NOT use generic gray.",
+    "job_details": "Hero section should show a map snippet or a vibrant abstract gradient block. Details should be presented in a Bento-style grid (e.g., a square for Date, a square for Workers Needed, a wide rectangle for Location). The 'Call Manager' button should be fixed at the bottom of the screen (safe area inset) and massive (h-16).",
+    "accessibility_and_testing": "All touchable elements and inputs MUST have testID property mapping to the data-testid rules (e.g. testID='login-form-submit-button'). Minimum tap target 48x48. Contrast ratios must be respected."
+  }
+}
