@@ -1,4 +1,5 @@
 import axios from "axios";
+import { Platform } from "react-native";
 import * as SecureStore from "expo-secure-store";
 
 const BASE_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
@@ -9,9 +10,14 @@ export const api = axios.create({
 });
 
 const TOKEN_KEY = "catercrew_token";
+const isWeb = Platform.OS === "web";
 
 export async function getToken(): Promise<string | null> {
   try {
+    if (isWeb) {
+      if (typeof window === "undefined") return null;
+      return window.localStorage.getItem(TOKEN_KEY);
+    }
     return await SecureStore.getItemAsync(TOKEN_KEY);
   } catch {
     return null;
@@ -19,10 +25,18 @@ export async function getToken(): Promise<string | null> {
 }
 
 export async function setToken(token: string): Promise<void> {
+  if (isWeb) {
+    if (typeof window !== "undefined") window.localStorage.setItem(TOKEN_KEY, token);
+    return;
+  }
   await SecureStore.setItemAsync(TOKEN_KEY, token);
 }
 
 export async function clearToken(): Promise<void> {
+  if (isWeb) {
+    if (typeof window !== "undefined") window.localStorage.removeItem(TOKEN_KEY);
+    return;
+  }
   await SecureStore.deleteItemAsync(TOKEN_KEY);
 }
 
