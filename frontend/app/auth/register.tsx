@@ -155,7 +155,7 @@ export default function Register() {
           </View>
 
           <TouchableOpacity
-            testID="register-submit-button"
+            testID="register-submit"
             style={[styles.primaryBtn, loading && { opacity: 0.6 }]}
             onPress={submit}
             disabled={loading}

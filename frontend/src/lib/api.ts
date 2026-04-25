@@ -5,7 +5,7 @@ import * as SecureStore from "expo-secure-store";
 const BASE_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
 
 export const api = axios.create({
-  baseURL: `${BASE_URL}/api`,
+  baseURL: "http://192.168.1.13:5000/api",
   timeout: 15000,
 });
 

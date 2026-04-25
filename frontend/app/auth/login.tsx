@@ -58,7 +58,7 @@ export default function Login() {
           <View style={styles.field}>
             <Text style={styles.label}>Email</Text>
             <TextInput
-              testID="login-email-input"
+              testID="email-input"
               style={styles.input}
               value={email}
               onChangeText={setEmail}
@@ -72,7 +72,7 @@ export default function Login() {
           <View style={styles.field}>
             <Text style={styles.label}>Password</Text>
             <TextInput
-              testID="login-password-input"
+              testID="password-input"
               style={styles.input}
               value={password}
               onChangeText={setPassword}
@@ -83,7 +83,7 @@ export default function Login() {
           </View>
 
           <TouchableOpacity
-            testID="login-submit-button"
+            testID="login-submit"
             style={[styles.primaryBtn, loading && { opacity: 0.6 }]}
             onPress={submit}
             disabled={loading}
