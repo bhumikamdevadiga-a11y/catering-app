@@ -96,7 +96,7 @@ def test_create_job_as_manager_and_get(mgr_token):
         "workers_needed": 5, "pay_per_worker": 1500.0
     }
     r = requests.post(f"{API}/jobs", json=payload,
-                      headers={"Authorization": f"Bearer {mgr_token}"}, timeout=15)
+                    headers={"Authorization": f"Bearer {mgr_token}"}, timeout=15)
     assert r.status_code == 200, r.text
     job = r.json()
     jid = job["id"]
@@ -104,7 +104,7 @@ def test_create_job_as_manager_and_get(mgr_token):
     assert job["manager_name"]
     # GET by id
     g = requests.get(f"{API}/jobs/{jid}",
-                     headers={"Authorization": f"Bearer {mgr_token}"}, timeout=10)
+                    headers={"Authorization": f"Bearer {mgr_token}"}, timeout=10)
     assert g.status_code == 200
     assert g.json()["id"] == jid
     # Cleanup
@@ -124,7 +124,7 @@ def test_create_job_forbidden_for_worker(wrk_token):
 
 def test_nearby_jobs_sorted(wrk_token):
     r = requests.get(f"{API}/jobs/nearby?lat=19.076&lng=72.8777&radius_km=500",
-                     headers={"Authorization": f"Bearer {wrk_token}"}, timeout=15)
+                    headers={"Authorization": f"Bearer {wrk_token}"}, timeout=15)
     assert r.status_code == 200
     data = r.json()
     assert isinstance(data, list)
@@ -166,7 +166,7 @@ def test_delete_job_forbidden_for_non_owner(mgr_token, wrk_token):
         "workers_needed": 1, "pay_per_worker": 500
     }
     c = requests.post(f"{API}/jobs", json=payload,
-                      headers={"Authorization": f"Bearer {mgr_token}"}, timeout=10)
+                    headers={"Authorization": f"Bearer {mgr_token}"}, timeout=10)
     assert c.status_code == 200
     jid = c.json()["id"]
     # Worker attempts delete -> 403
@@ -180,5 +180,5 @@ def test_delete_job_forbidden_for_non_owner(mgr_token, wrk_token):
 
 def test_get_unknown_job(mgr_token):
     r = requests.get(f"{API}/jobs/does-not-exist",
-                     headers={"Authorization": f"Bearer {mgr_token}"}, timeout=10)
+                    headers={"Authorization": f"Bearer {mgr_token}"}, timeout=10)
     assert r.status_code == 404
