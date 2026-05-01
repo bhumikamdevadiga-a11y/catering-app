@@ -10,6 +10,7 @@ from typing import Optional
 import bcrypt
 import jwt
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, Request
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, EmailStr
@@ -34,6 +35,9 @@ db = client[DB_NAME]
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("catercrew")
+
+# -------------------- Swagger Auth --------------------
+security = HTTPBearer()
 
 # -------------------- Models --------------------
 class RegisterRequest(BaseModel):
@@ -94,12 +98,11 @@ def create_access_token(user_id: str, email: str) -> str:
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
 
 
-async def get_current_user(request: Request):
-    auth = request.headers.get("Authorization")
-    if not auth:
-        raise HTTPException(401, "No token")
-
-    token = auth.replace("Bearer ", "")
+# ✅ FIXED AUTH FUNCTION (Swagger compatible)
+async def get_current_user(
+    credentials: HTTPAuthorizationCredentials = Depends(security)
+):
+    token = credentials.credentials
 
     try:
         payload = jwt.decode(token, JWT_SECRET, algorithms=[JWT_ALGORITHM])
@@ -126,7 +129,11 @@ def haversine_km(lat1, lon1, lat2, lon2):
 
 
 # -------------------- App --------------------
-app = FastAPI(title="CaterCrew API")
+app = FastAPI(
+    title="CaterCrew API",
+    swagger_ui_parameters={"persistAuthorization": True}
+)
+
 api = APIRouter(prefix="/api")
 
 
@@ -202,7 +209,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ✅ IMPORTANT FIX (THIS WAS MISSING)
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run("server:app", host="0.0.0.0", port=10000)
+
+    
