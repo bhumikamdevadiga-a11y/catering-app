@@ -5,7 +5,7 @@ import uuid
 import math
 import logging
 from datetime import datetime, timezone, timedelta
-from typing import Optional, List
+from typing import Optional
 
 import bcrypt
 import jwt
@@ -22,13 +22,12 @@ load_dotenv(ROOT_DIR / ".env")
 JWT_ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_DAYS = 30
 
-# ✅ SAFE ENV FETCH (no crash)
 MONGO_URL = os.getenv("MONGO_URL")
 DB_NAME = os.getenv("DB_NAME")
 JWT_SECRET = os.getenv("JWT_SECRET")
 
 if not MONGO_URL or not DB_NAME or not JWT_SECRET:
-    raise Exception("❌ Missing ENV variables: MONGO_URL, DB_NAME, JWT_SECRET")
+    raise Exception("❌ Missing ENV variables")
 
 client = AsyncIOMotorClient(MONGO_URL)
 db = client[DB_NAME]
@@ -77,24 +76,6 @@ class JobCreateRequest(BaseModel):
     pay_per_worker: float = Field(ge=0)
 
 
-class JobOut(BaseModel):
-    id: str
-    manager_id: str
-    manager_name: str
-    manager_phone: str
-    manager_company: Optional[str] = None
-    title: str
-    description: str
-    event_date: str
-    location_name: str
-    latitude: float
-    longitude: float
-    workers_needed: int
-    pay_per_worker: float
-    created_at: datetime
-    distance_km: Optional[float] = None
-
-
 # -------------------- Helpers --------------------
 def hash_password(password: str) -> str:
     return bcrypt.hashpw(password.encode(), bcrypt.gensalt()).decode()
@@ -111,10 +92,6 @@ def create_access_token(user_id: str, email: str) -> str:
         "exp": datetime.now(timezone.utc) + timedelta(days=ACCESS_TOKEN_EXPIRE_DAYS),
     }
     return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
-
-
-def user_doc_to_out(doc: dict) -> UserOut:
-    return UserOut(**doc)
 
 
 async def get_current_user(request: Request):
@@ -183,7 +160,7 @@ async def register(body: RegisterRequest):
 
     token = create_access_token(user["id"], user["email"])
 
-    return {"token": token, "user": user_doc_to_out(user)}
+    return {"token": token, "user": user}
 
 
 @api.post("/auth/login", response_model=AuthResponse)
@@ -195,12 +172,7 @@ async def login(body: LoginRequest):
 
     token = create_access_token(user["id"], user["email"])
 
-    return {"token": token, "user": user_doc_to_out(user)}
-
-
-@api.get("/auth/me")
-async def me(current=Depends(get_current_user)):
-    return current
+    return {"token": token, "user": user}
 
 
 # -------------------- JOBS --------------------
@@ -220,15 +192,6 @@ async def create_job(body: JobCreateRequest, current=Depends(get_current_user)):
     return job
 
 
-@api.get("/jobs/nearby")
-async def nearby(lat: float, lng: float):
-    jobs = []
-    async for j in db.jobs.find({}, {"_id": 0}):
-        j["distance_km"] = round(haversine_km(lat, lng, j["latitude"], j["longitude"]), 2)
-        jobs.append(j)
-    return sorted(jobs, key=lambda x: x["distance_km"])
-
-
 # -------------------- Final --------------------
 app.include_router(api)
 
@@ -238,3 +201,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# ✅ IMPORTANT FIX (THIS WAS MISSING)
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run("server:app", host="0.0.0.0", port=10000)
